@@ -6,6 +6,21 @@ Avaliação de embeddings e LLMs em português. Trabalho realizado para a discip
 Este repositório implementa uma ferramenta para avaliar modelos de representação textual (embeddings) e modelos de linguagem (LLMs) aplicados a textos em português.
 O objetivo central é oferecer uma infraestrutura local, clara e extensível para experimentação com diferentes modelos e datasets.
 
+### Instalação
+
+Antes de executar os experimentos, instale as dependências do projeto.  
+Recomenda-se utilizar um ambiente virtual (venv, conda ou similar).
+
+```bash
+# Criar ambiente virtual (opcional, mas recomendado)
+python3 -m venv env
+source env/bin/activate   # Linux/macOS
+env\Scripts\activate      # Windows
+
+# Instalar dependências
+pip install -r requirements.txt
+```
+
 ### Objetivos
 
 - Avaliar e mensurar a qualidade de embeddings aplicados a textos em português, utilizando tarefas de similaridade semântica e busca por similaridade.
