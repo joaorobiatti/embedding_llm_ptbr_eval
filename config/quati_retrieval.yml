@@ -1,0 +1,48 @@
+dataset_name: quati
+
+paths:
+  corpus: "datasets/quati/quati_1M.jsonl"
+  queries: "datasets/quati/queries_test.jsonl"
+  qrels: "datasets/quati/quati_1M_qrels.tsv"
+
+corpus_fields:
+  id: "_id"
+  text:
+    - "text"
+  id_regex_extract: null
+
+queries_fields:
+  id: "_id"
+  text:
+    - "text"
+  id_regex_extract: null
+
+qrels:
+  query_id_col: "query-id"
+  corpus_id_col: "corpus-id"
+  relevance_col: "score"
+  sep: "\t"
+  corpus_id_regex_extract: null
+  query_id_regex_extract: null
+
+retrieval:
+  distance_metric: "dot"
+  k_values: [1, 3, 5, 10, 20, 50]
+  use_index: false
+  batch_size: 32
+
+model:
+  name: "sentence-transformers/distiluse-base-multilingual-cased-v2"
+  device: "cuda"
+  docs_prompt: null
+  queries_prompt: null
+  task_description: null
+  save_embeddings: false
+  save_embeddings_path: "output/quati/embeddings"
+
+embeddings:
+  load: false
+  corpus_path: null
+  queries_path: null
+  use_mmap: false
+  multiple_files: null

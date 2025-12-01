@@ -1,0 +1,126 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+env/
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+junit-*.xml
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_out
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pylint
+pylint-report.txt
+pylint.log
+
+# Logs
+logs/
+*.log
+
+# Model weights
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.safetensors
+
+# Large datasets
+data/
+datasets/
+*.csv
+*.tsv
+*.jsonl
+*.parquet
+
+# Cache folders
+.cache/
+.cache/*
+huggingface/
+.huggingface/
+transformers/
+.tokenizers/
+datasets/
+
+# FAISS, HNSW, ANN indices
+*.index
+*.hnsw
+*.ann
+*.npy
+*.npz
+
+# Checkpoint folders
+checkpoints/
+checkpoints_*/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Project-specific
+output/
+results/
+embeddings/
+artifacts/
+tmp/
+temp/

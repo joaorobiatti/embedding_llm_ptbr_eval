@@ -1,0 +1,65 @@
+#sent_transformer_exact_search
+
+# 1. EXECUÇÃO PADRÃO (SEM SALVAR NEM CARREGAR)
+
+
+python3 runs/sent_transformer_exact_search.py \
+    --config config/quati_retrieval.yml \
+    --model sentence-transformers/distiluse-base-multilingual-cased-v2 \
+    --device cuda \
+    --distance_metric cos_sim
+
+
+# 2. EXECUÇÃO SALVANDO EMBEDDINGS
+
+
+python3 runs/sent_transformer_exact_search.py \
+    --config config/quati_retrieval.yml \
+    --model sentence-transformers/distiluse-base-multilingual-cased-v2 \
+    --device cuda \
+    --distance_metric cos_sim \
+    --save_embeddings \
+    --embeddings_path output/embeddings/quati_multilingual/
+
+
+# 3. EXECUÇÃO CARREGANDO EMBEDDINGS EXISTENTES
+
+
+python3 runs/sent_transformer_exact_search.py \
+    --config config/quati_retrieval.yml \
+    --model sentence-transformers/distiluse-base-multilingual-cased-v2 \
+    --device cuda \
+    --distance_metric cos_sim \
+    --load_embeddings \
+    --corpus_embeddings_path output/embeddings/quati_multilingual/documents-sentencetransformer.npy \
+    --query_embeddings_path output/embeddings/quati_multilingual/queries-sentencetransformer.npy
+
+
+
+# 4. EXECUÇÃO ALTERANDO K-VALUES VIA ARGUMENTOS
+
+
+python3 runs/sent_transformer_exact_search.py \
+    --config config/quati_retrieval.yml \
+    --model sentence-transformers/distiluse-base-multilingual-cased-v2 \
+    --device cuda \
+    --distance_metric cos_sim \
+    --k_values 1 5 20 50
+
+#sent_transformer_exact_search com modelos que precisam de task especifica
+
+python3 runs/sent_transformer_exact_search.py \
+    --config config/quati_retrieval.yml \
+    --model jinaai/jina-embeddings-v3 \
+    --docs_task retrieval.passage \
+    --queries_task retrieval.query \
+    --device cuda \
+    --distance_metric cos_sim
+
+#vanilla_transformer_exact_search
+
+python3 runs/vanilla_transformer_exact_search.py \
+    --config config/quati_retrieval.yml \
+    --model ricardoz/BERTugues-base-portuguese-cased \
+    --device cuda \
+    --distance_metric cos_sim

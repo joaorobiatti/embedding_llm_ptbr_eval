@@ -1,0 +1,56 @@
+dataset_name: juristcu
+
+paths:
+  corpus: "datasets/juristcu/doc.csv"
+  queries: "datasets/juristcu/query.csv"
+  qrels: "datasets/juristcu/qrel.csv"
+
+corpus_fields:
+  id: "KEY"
+  text:
+    - "ENUNCIADO"
+    - "EXCERTO"
+  id_regex_extract: "([0-9]+)$" 
+
+queries_fields:
+  id: "ID"
+  text:
+    - "TEXT"
+  id_regex_extract: null
+  
+qrels:
+  query_id_col: "QUERY_ID"
+  corpus_id_col: "DOC_ID"
+  relevance_col: "SCORE"
+  sep: ","
+  corpus_id_regex_extract: null
+  query_id_regex_extract: null
+
+retrieval:
+  distance_metric: "dot"
+  k_values: [1, 3, 5, 10, 20, 50]
+  use_index: false
+  batch_size: 32
+
+model:
+  name: "nthakur/mcontriever-base-msmarco"
+  device: "cuda"
+  docs_prompt: null
+  queries_prompt: null
+  task_description: null
+  save_embeddings: false
+  save_embeddings_path: "output/juristcu/embeddings"
+
+embeddings:
+  load: false
+  corpus_path: null
+  queries_path: null
+  use_mmap: false
+  multiple_files: null
+
+index:
+  path: "output/juristcu/index/hnsw_juristcu.bin"
+  space: "cosine"
+  ef_construction: 200
+  m: 16
+  max_elements: 200000 
