@@ -161,4 +161,17 @@ python3 runs/sent_transformer_exact_search.py \
     --query_embeddings_path output/juristcu/embeddings/queries-sentence-transformers/paraphrase-multilingual-mpnet-base-v2.npy
 ```
 
+## Resultados Obtidos - LLM
+Métricas recuperadas usando notebook presente no diretório llm_eval, usando o seguinte template de prompt.
+```bash
+Você é especialista em pescas. Você irá receber perguntas de dissertação e deve responder de maneira mais correta que conseguir em Português-Brasileiro. Sua resposta deve ser direta e sucinta.
 
+Pergunta: {question}
+
+Resposta:
+```
+
+| Modelo                                      | BLEU    | ROUGE   | 
+|---------------------------------------------|---------|---------|
+| Llama3:8b-fp16                              | 0.03106 | 0.09823 | 
+| Qwen3:8b-fp16                               | 0.0342  | 0.1597  | 
